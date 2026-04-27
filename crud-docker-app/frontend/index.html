@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student CRUD</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f4f6f9;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 10px;
+}
+
+input {
+  padding: 10px;
+  margin: 5px;
+  width: 100%;
+}
+
+button {
+  padding: 10px;
+  background: red;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td, th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🎓 Student Form</h1>
+
+<div class="card">
+  <input id="name" placeholder="Name">
+  <input id="email" placeholder="Email">
+  <input id="phone" placeholder="Phone">
+  <input id="branch" placeholder="Branch">
+  <input id="year" placeholder="Year">
+  <input id="college" placeholder="College">
+  <input id="skills" placeholder="Skills">
+
+  <button onclick="addUser()">Submit</button>
+</div>
+
+<div class="card">
+  <h2>Student List</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Branch</th>
+        <th>Year</th>
+        <th>College</th>
+        <th>Skills</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+</div>
+
+</div>
+
+<script>
+
+const API = "http://localhost:7000/api/users";
+
+// ✅ ADD USER (FIXED)
+async function addUser() {
+
+  const user = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    phone: document.getElementById("phone").value,
+    branch: document.getElementById("branch").value,
+    year: document.getElementById("year").value,
+    college: document.getElementById("college").value,
+    skills: document.getElementById("skills").value
+  };
+
+  console.log("Sending:", user);
+
+  await fetch(API, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(user)
+  });
+
+  loadUsers();
+}
+
+
+// ✅ LOAD USERS
+async function loadUsers() {
+  const res = await fetch(API);
+  const data = await res.json();
+
+  const table = document.getElementById("tableBody");
+  table.innerHTML = "";
+
+  data.forEach(u => {
+    table.innerHTML += `
+      <tr>
+        <td>${u.name}</td>
+        <td>${u.email}</td>
+        <td>${u.phone}</td>
+        <td>${u.branch}</td>
+        <td>${u.year}</td>
+        <td>${u.college}</td>
+        <td>${u.skills}</td>
+      </tr>
+    `;
+  });
+}
+
+loadUsers();
+
+</script>
+
+</body>
+</html>
+
